@@ -22,9 +22,9 @@ python3 -m http.server 8000
 
 и зайдите на http://localhost:8000
 
-## Перед публикацией
+## Резюме
 
-Резюме: положите PDF в `assets/Dana_Tolegenova_CV.pdf`.
+Кнопка «Скачать» открывает PDF резюме на Google Drive (ссылка в `index.html`).
 
 ## GitHub Pages
 
