@@ -534,7 +534,6 @@ a.folder__tab:hover { text-decoration: underline dotted; text-underline-offset: 
   .case-card__design img { width: 100%; height: auto; }
   .hero__lead { max-width: 520px; }
   .decision { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
-  .decision__phones { gap: 24px; }
 
   .context { flex-direction: column; gap: 48px; }
   .ctx-card { flex: none; min-height: 0; }
@@ -635,7 +634,6 @@ a.folder__tab:hover { text-decoration: underline dotted; text-underline-offset: 
   .u-text { flex: 1 1 200px; }
   .ctx-card__before { min-height: 0; }
 
-  .decision__phones { gap: 16px; }
 
   .post .carousel__viewport { height: auto; }
   .post .carousel__track { gap: 32px; }
@@ -666,14 +664,20 @@ dl, dd, figure { margin: 0; }
   height: 93.98%;
   border-radius: 8.54% / 3.95%;
 }
-.decision__phones .phone { width: 268px; }
-@media (max-width: 1200px) {
-  .decision__phones .phone { width: min(268px, 100%); }
-  .decision__phones--two .phone { width: min(268px, calc(50% - 12px)); }
+.decision__phones .phone { width: min(268px, 100%); }
+
+/* two phones side by side: the gap (160px max) and the phones shrink
+   together with the space actually available, at any window width */
+.decision:has(.decision__phones--two) { column-gap: 24px; }
+.decision__phones--two {
+  container-type: inline-size;
+  gap: 0;
 }
-@media (max-width: 640px) {
-  .decision__phones--two .phone { width: calc(50% - 8px); }
+.decision__phones--two .phone {
+  --gap: clamp(24px, calc((100cqw - 360px) * 0.476), 160px);
+  width: min(268px, calc((100cqw - var(--gap)) / 2));
 }
+.decision__phones--two .phone + .phone { margin-left: var(--gap); }
 
 @media (max-width: 480px) {
   /* 2 + 2 + 1, the last one centred */
