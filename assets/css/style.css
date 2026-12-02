@@ -401,6 +401,8 @@ a.folder__tab:hover { text-decoration: underline dotted; text-underline-offset: 
 .h3 { font-size: 24px; font-weight: 700; }
 .block { display: flex; flex-direction: column; gap: 40px; }
 .block--results { gap: 20px; }
+.block--results .results__title { font-size: 24px; }   /* same as the other section headings */
+.block--results .block__sub { font-size: 16px; }
 .block__head { display: flex; flex-direction: column; gap: 6px; }
 .block__sub { font-size: 14px; color: var(--muted); }
 
@@ -624,6 +626,8 @@ a.folder__tab:hover { text-decoration: underline dotted; text-underline-offset: 
   .case .meta__label { flex-basis: auto; }
   .case .meta__value { flex: none; }
   .h3 { font-size: 20px; }
+  .block--results .results__title { font-size: 20px; }
+  .block--results .block__sub { font-size: 14px; }
 
 
   .ctx-card { padding: 28px 20px 28px; }
