@@ -17,10 +17,11 @@
 <div class="page">
 
   <!-- Folder tabs: «работы» in front -->
-  <nav class="folders folders--case" aria-label="Разделы">
-    <div class="folder folder--resume"><a class="folder__tab" href="index.html#resume">резюме</a><div class="folder__body"></div></div>
-    <div class="folder folder--about"><a class="folder__tab" href="index.html#about">обо мне</a><div class="folder__body"></div></div>
-    <div class="folder folder--works"><a class="folder__tab" href="index.html#works" aria-current="page">работы</a><div class="folder__body"></div></div>
+  <nav class="folders" aria-label="Разделы" data-folders>
+    <div class="folder folder--back" aria-hidden="true"><span class="folder__tab folder__tab--wide"></span><div class="folder__body"></div></div>
+    <div class="folder folder--resume" data-folder="resume" data-rank="0"><a class="folder__tab" href="index.html#resume">резюме</a><div class="folder__body"></div></div>
+    <div class="folder folder--about" data-folder="about" data-rank="1"><a class="folder__tab" href="index.html#about">обо&nbsp;мне</a><div class="folder__body"></div></div>
+    <div class="folder folder--works" data-folder="works" data-rank="2"><a class="folder__tab" href="index.html#works">работы</a><div class="folder__body"></div></div>
   </nav>
 
   <main class="paper paper--case">
@@ -34,22 +35,22 @@
         <header class="case__intro">
           <h1 class="case__title">Казахстан, Kaspi Travel</h1>
           <dl class="meta">
-            <div class="meta__row"><dt class="meta__label">описание</dt><dd class="meta__value">Бронирование отдыха внутри страны для клиентов и управление бронями для партнеров, владельцев зон отдыха</dd></div>
-            <div class="meta__row"><dt class="meta__label">моя роль</dt><dd class="meta__value">Продуктовый дизайнер. Проектировала клиентский и партнерский опыт: от user flow до запуска и развития после</dd></div>
-            <div class="meta__row"><dt class="meta__label">сроки</dt><dd class="meta__value">декабрь 2024 – февраль 2025</dd></div>
+            <div class="meta__row"><dt class="meta__label">описание</dt><dd class="meta__value">Бронирование отдыха внутри страны для&nbsp;клиентов и&nbsp;управление бронями для&nbsp;партнеров, владельцев зон отдыха</dd></div>
+            <div class="meta__row"><dt class="meta__label">моя роль</dt><dd class="meta__value">Продуктовый дизайнер. Проектировала клиентский и&nbsp;партнерский опыт: от&nbsp;user flow до&nbsp;запуска и&nbsp;развития после</dd></div>
+            <div class="meta__row"><dt class="meta__label">сроки</dt><dd class="meta__value">декабрь 2024&nbsp;– февраль 2025</dd></div>
           </dl>
         </header>
 
         <!-- Results -->
-        <section class="block">
+        <section class="block block--results">
           <div class="block__head">
-            <h2 class="h3">Результаты за первые 2 месяца</h2>
-            <p class="block__sub">сравнение второго месяца с первым</p>
+            <h2 class="results__title">Результаты за&nbsp;первые 2&nbsp;месяца</h2>
+            <p class="block__sub">сравнение второго месяца с&nbsp;первым</p>
           </div>
           <div class="case-stats">
-            <div class="stat"><p class="stat__value">×9.2 ↑</p><p class="stat__label">GMV</p></div>
-            <div class="stat"><p class="stat__value">×4.2 ↑</p><p class="stat__label">MAU раздела</p></div>
-            <div class="stat"><p class="stat__value">0.57%</p><p class="stat__label">конверсия из выдачи в бронь</p></div>
+            <div class="stat"><p class="stat__value">×9.2&nbsp;↑</p><p class="stat__label">GMV</p></div>
+            <div class="stat"><p class="stat__value">×4.2&nbsp;↑</p><p class="stat__label">MAU раздела</p></div>
+            <div class="stat"><p class="stat__value">0.57%</p><p class="stat__label">конверсия из&nbsp;выдачи в&nbsp;бронь</p></div>
             <div class="stat"><p class="stat__value">+35%</p><p class="stat__label">средний чек</p></div>
             <div class="stat"><p class="stat__value">+41%</p><p class="stat__label">новых партнеров</p></div>
           </div>
@@ -63,29 +64,29 @@
             <div class="ctx-card">
               <h3 class="ctx-card__title">Опыт клиентов</h3>
               <div class="ctx-card__before">
-                <p class="ctx-card__lead">чтобы отдохнуть на природе на выходных, клиенты:</p>
+                <p class="ctx-card__lead">чтобы отдохнуть на&nbsp;природе на&nbsp;выходных, клиенты:</p>
                 <div class="steps">
                   <div class="step">
                     <div class="icons">
                       <span class="icon-tile" title="знакомые"><img src="assets/icons/friends.svg" alt="знакомые"></span>
-                      <span class="icon-tile" title="Instagram"><img src="assets/icons/instagram.svg" alt="Instagram"></span>
+                      <span class="icon-tile" title="Instagram"><img class="brand" src="assets/icons/instagram.png" alt="Instagram"></span>
                       <span class="icon-tile" title="2GIS">2GIS</span>
                     </div>
-                    <p>1. искали домики через знакомых, Instagram и 2GIS</p>
+                    <p>1.&nbsp;искали домики через знакомых, Instagram и&nbsp;2GIS</p>
                   </div>
                   <div class="step">
                     <div class="icons">
-                      <span class="icon-tile" title="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="WhatsApp"></span>
+                      <span class="icon-tile" title="WhatsApp"><img class="brand" src="assets/icons/whatsapp.png" alt="WhatsApp"></span>
                       <span class="icon-tile" title="звонок"><img src="assets/icons/phone.svg" alt="звонок"></span>
                     </div>
-                    <p>2. бронировали через WhatsApp или по телефону</p>
+                    <p>2.&nbsp;бронировали через WhatsApp или&nbsp;по&nbsp;телефону</p>
                   </div>
                   <div class="step">
                     <div class="icons">
                       <span class="icon-tile" title="перевод"><img src="assets/icons/transfer.svg" alt="перевод"></span>
                       <span class="icon-tile" title="удалённый счёт"><img src="assets/icons/invoice.svg" alt="удалённый счёт"></span>
                     </div>
-                    <p>3. оплачивали переводом или удаленной оплатой в Kaspi.kz</p>
+                    <p>3.&nbsp;оплачивали переводом или&nbsp;удаленной оплатой в&nbsp;Kaspi.kz</p>
                   </div>
                 </div>
               </div>
@@ -93,10 +94,10 @@
               <div class="ctx-card__after">
                 <p class="ctx-card__lead">теперь</p>
                 <div class="app">
-                  <div class="app__icon app__icon--kaspi" aria-hidden="true">kaspi</div>
+                  <img class="app__icon" src="assets/icons/kaspi.svg" width="64" height="64" alt="">
                   <div class="app__text">
                     <p class="app__name">Kaspi.kz</p>
-                    <p>поиск, бронь и оплата в одном приложении</p>
+                    <p>поиск, бронь и&nbsp;оплата в&nbsp;одном приложении</p>
                   </div>
                 </div>
               </div>
@@ -105,15 +106,15 @@
             <div class="ctx-card">
               <h3 class="ctx-card__title">Опыт партнеров</h3>
               <div class="ctx-card__before">
-                <p class="ctx-card__lead">чтобы продавать и вести учет броней, партнеры:</p>
+                <p class="ctx-card__lead">чтобы продавать и&nbsp;вести учет броней, партнеры:</p>
                 <div class="steps">
                   <div class="step">
                     <div class="icons">
-                      <span class="icon-tile" title="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="WhatsApp"></span>
-                      <span class="icon-tile" title="Instagram"><img src="assets/icons/instagram.svg" alt="Instagram"></span>
+                      <span class="icon-tile" title="WhatsApp"><img class="brand" src="assets/icons/whatsapp.png" alt="WhatsApp"></span>
+                      <span class="icon-tile" title="Instagram"><img class="brand" src="assets/icons/instagram.png" alt="Instagram"></span>
                       <span class="icon-tile" title="звонок"><img src="assets/icons/phone.svg" alt="звонок"></span>
                     </div>
-                    <p>1. вели соцсети, отвечали на сообщения и звонки</p>
+                    <p>1.&nbsp;вели соцсети, отвечали на&nbsp;сообщения и&nbsp;звонки</p>
                   </div>
                   <div class="step">
                     <div class="icons">
@@ -121,7 +122,7 @@
                       <span class="icon-tile" title="Excel"><img src="assets/icons/excel.svg" alt="Excel"></span>
                       <span class="icon-tile" title="программа для отелей"><img src="assets/icons/hotel-software.svg" alt="программа для отелей"></span>
                     </div>
-                    <p>2. заполняли вручную таблички в тетрадях, Excel либо в программах для отелей</p>
+                    <p>2.&nbsp;заполняли вручную таблички в&nbsp;тетрадях, Excel либо в&nbsp;программах для&nbsp;отелей</p>
                   </div>
                 </div>
               </div>
@@ -129,10 +130,10 @@
               <div class="ctx-card__after">
                 <p class="ctx-card__lead">теперь</p>
                 <div class="app">
-                  <div class="app__icon app__icon--pay" aria-hidden="true">kaspi<small>pay</small></div>
+                  <img class="app__icon" src="assets/icons/kaspi-pay.svg" width="64" height="64" alt="">
                   <div class="app__text">
                     <p class="app__name">Kaspi Pay</p>
-                    <p>продажи и учет броней в одном приложении</p>
+                    <p>продажи и&nbsp;учет броней в&nbsp;одном приложении</p>
                   </div>
                 </div>
               </div>
@@ -145,18 +146,18 @@
 
         <!-- Decisions -->
         <section class="block decisions-block" data-to-top-start="top">
-          <h2 class="h3">Решения по итогам глубинных исследований и 2 итераций usability-тестов</h2>
+          <h2 class="h3">Решения по&nbsp;итогам глубинных исследований и&nbsp;2&nbsp;итераций usability-тестов</h2>
           <div class="decisions">
 
             <div class="decision">
               <div class="decision__content">
                 <h3 class="decision__title">Поиск</h3>
-                <p class="decision__text">Клиенты сначала выбирают дату, а потом зону отдыха, ищут в той же области, где живут, и чаще всего едут вдвоем на выходных в ближайшие 1–2 недели. Поэтому флоу начинается с формы поиска, а зоны отдыха показываем после. В форме поиска по умолчанию подставлены область клиента, ближайшие выходные и 2 гостя</p>
+                <p class="decision__text">Клиенты сначала выбирают дату, а&nbsp;потом зону отдыха, ищут в&nbsp;той же области, где живут, и&nbsp;чаще всего едут вдвоем на&nbsp;выходных в&nbsp;ближайшие 1–2&nbsp;недели. Поэтому флоу начинается с&nbsp;формы поиска, а&nbsp;зоны отдыха показываем после. В&nbsp;форме поиска по&nbsp;умолчанию подставлены область клиента, ближайшие выходные и&nbsp;2&nbsp;гостя</p>
                 <div class="usability">
                   <p class="usability__label">usability-тесты</p>
                   <div class="u-row">
                     <p class="u-num">100%</p>
-                    <div class="u-text"><p>нашли раздел и запустили поиск</p></div>
+                    <div class="u-text"><p>нашли раздел и&nbsp;запустили поиск</p></div>
                   </div>
                 </div>
               </div>
@@ -168,16 +169,16 @@
             <div class="decision">
               <div class="decision__content">
                 <h3 class="decision__title">Выбор домика</h3>
-                <p class="decision__text">Клиентам приходилось задавать вопросы и просить доп фото/видео у менеджеров в WhatsApp. Теперь в приложении есть то, о чем спрашивали чаще всего: общая информация о зоне отдыха, о ресторанах, кафе, развлечениях, правила проживания</p>
+                <p class="decision__text">Клиентам приходилось задавать вопросы и&nbsp;просить доп фото/видео у&nbsp;менеджеров в&nbsp;WhatsApp. Теперь в&nbsp;приложении есть то, о&nbsp;чем спрашивали чаще всего: общая информация о&nbsp;зоне отдыха, о&nbsp;ресторанах, кафе, развлечениях, правила проживания</p>
                 <div class="usability">
                   <p class="usability__label">usability-тесты</p>
                   <div class="u-row">
                     <p class="u-num">100%</p>
-                    <div class="u-text"><p>нашли информацию о зоне отдыха и правилах проживания</p></div>
+                    <div class="u-text"><p>нашли информацию о&nbsp;зоне отдыха и&nbsp;правилах проживания</p></div>
                   </div>
                   <div class="u-row">
                     <p class="u-num"><span class="was">60%</span><span class="arrow">→</span><span>100%</span></p>
-                    <div class="u-text"><p>поняли, где находится зона отдыха</p><small>ко 2 итерации добавила крупный блок с картой на страницу зоны отдыха</small></div>
+                    <div class="u-text"><p>поняли, где находится зона отдыха</p><small>ко&nbsp;2&nbsp;итерации добавила крупный блок с&nbsp;картой на&nbsp;страницу зоны отдыха</small></div>
                   </div>
                 </div>
               </div>
@@ -189,12 +190,12 @@
             <div class="decision">
               <div class="decision__content">
                 <h3 class="decision__title">Бронирование</h3>
-                <p class="decision__text">Клиенты не знали, свободна ли дата, приходилось долго ждать ответ менеджера. После платили удаленным счетом в Kaspi.kz либо переводом, был риск наткнуться на мошенников. Теперь клиент оплачивает безопасно в приложении и ждет подтверждения брони в течение 3 часов</p>
+                <p class="decision__text">Клиенты не&nbsp;знали, свободна ли&nbsp;дата, приходилось долго ждать ответ менеджера. После платили удаленным счетом в&nbsp;Kaspi.kz либо переводом, был риск наткнуться на&nbsp;мошенников. Теперь клиент оплачивает безопасно в&nbsp;приложении и&nbsp;ждет подтверждения брони в&nbsp;течение 3&nbsp;часов</p>
                 <div class="usability">
-                  <p class="usability__label">usability-тесты, 1 → 2 итерация</p>
+                  <p class="usability__label">usability-тесты, 1&nbsp;→ 2&nbsp;итерация</p>
                   <div class="u-row">
                     <p class="u-num"><span class="was">40%</span><span class="arrow">→</span><span>100%</span></p>
-                    <div class="u-text"><p>поняли, что нужно дождаться подтверждения</p><small>обновила TYP, пуш и Детали брони, чтобы бронь не выглядела подтвержденной</small></div>
+                    <div class="u-text"><p>поняли, что&nbsp;нужно дождаться подтверждения</p><small>обновила TYP, пуш и&nbsp;Детали брони, чтобы бронь не&nbsp;выглядела подтвержденной</small></div>
                   </div>
                 </div>
               </div>
@@ -207,12 +208,12 @@
             <div class="decision">
               <div class="decision__content">
                 <h3 class="decision__title">Управление свободными датами</h3>
-                <p class="decision__text">Партнеры вели учет броней вручную в тетрадях, Excel и программах для отелей. Теперь брони из Kaspi.kz сами попадают в Календарь зоны отдыха. Если дату заняли через другой канал продаж, то можно закрыть дату, чтобы она стала недоступна в Kaspi.kz</p>
+                <p class="decision__text">Партнеры вели учет броней вручную в&nbsp;тетрадях, Excel и&nbsp;программах для&nbsp;отелей. Теперь брони из&nbsp;Kaspi.kz сами попадают в&nbsp;Календарь зоны отдыха. Если дату заняли через другой канал продаж, то&nbsp;можно закрыть дату, чтобы она&nbsp;стала недоступна в&nbsp;Kaspi.kz</p>
                 <div class="usability">
-                  <p class="usability__label">usability-тесты, 1 → 2 итерация</p>
+                  <p class="usability__label">usability-тесты, 1&nbsp;→ 2&nbsp;итерация</p>
                   <div class="u-row">
                     <p class="u-num"><span class="was">60%</span><span class="arrow">→</span><span>100%</span></p>
-                    <div class="u-text"><p>поняли, как закрыть дату</p><small>добавила легенду и разделила даты цветом: есть бронь, закрыта, свободна</small></div>
+                    <div class="u-text"><p>поняли, как&nbsp;закрыть дату</p><small>добавила легенду и&nbsp;разделила даты цветом: есть бронь, закрыта, свободна</small></div>
                   </div>
                 </div>
               </div>
@@ -225,17 +226,17 @@
         </section>
 
         <!-- After launch -->
-        <section class="block post carousel" data-carousel data-start="3" aria-roledescription="карусель" aria-label="Что развивали после запуска">
-          <h2 class="h3">Что развивали после запуска</h2>
+        <section class="block post carousel" data-carousel data-free data-start="3" aria-roledescription="карусель" aria-label="Что развивали после запуска">
+          <h2 class="h3">Что&nbsp;развивали после запуска</h2>
           <div class="carousel__viewport">
             <div class="carousel__track">
               <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-wishes.webp" width="315" height="631" loading="lazy" alt="Экран «Пожелания по номеру»"></div><figcaption>Пожелания</figcaption></figure>
               <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-bonuses.webp" width="315" height="631" loading="lazy" alt="Экран зоны отдыха с бонусами за первую бронь"></div><figcaption>Бонусы</figcaption></figure>
               <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-favorites.webp" width="315" height="631" loading="lazy" alt="Экран «Избранное»"></div><figcaption>Избранное</figcaption></figure>
               <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-reviews.webp" width="315" height="631" loading="lazy" alt="Экран отзывов гостей"></div><figcaption>Отзывы</figcaption></figure>
-              <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-services.webp" width="315" height="631" loading="lazy" alt="Главная раздела «Казахстан» с категориями услуг и развлечений"></div><figcaption>Услуги и развлечения</figcaption></figure>
+              <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-services.webp" width="315" height="631" loading="lazy" alt="Главная раздела «Казахстан» с категориями услуг и развлечений"></div><figcaption>Услуги и&nbsp;развлечения</figcaption></figure>
               <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-discounts.webp" width="315" height="631" loading="lazy" alt="Выдача со скидками"></div><figcaption>Скидки</figcaption></figure>
-              <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-media.webp" width="315" height="631" loading="lazy" alt="Новая плитка фото и видео на странице зоны отдыха"></div><figcaption>Новая плитка фото и видео</figcaption></figure>
+              <figure class="carousel__item"><div class="phone phone--lg"><img src="assets/img/pl-media.webp" width="315" height="631" loading="lazy" alt="Новая плитка фото и видео на странице зоны отдыха"></div><figcaption>Новая плитка фото и&nbsp;видео</figcaption></figure>
             </div>
           </div>
           <div class="controls">
@@ -248,18 +249,20 @@
       </article>
     </div>
 
-    <div class="to-top-rail"><button class="btn btn--lg btn--icon to-top" type="button" data-to-top aria-label="Наверх"><img src="assets/icons/up.svg" alt=""></button></div>
+    <div class="to-top-rail"><button class="btn btn--icon to-top" type="button" data-to-top aria-label="Наверх"><img src="assets/icons/up.svg" alt=""></button></div>
   </main>
 
-  <footer class="footer">
-    <p class="footer__credit">designed by Dana Tolegenova, built with AI</p>
-    <p class="footer__updated">last updated 1 dec 2026</p>
-    <div class="links">
-        <a class="link" href="mailto:danatuleg@gmail.com">email</a>
-        <a class="link" href="https://www.linkedin.com/in/danatuleg/" target="_blank" rel="noopener">linkedin</a>
-        <a class="link" href="https://t.me/kozmic_bluez" target="_blank" rel="noopener">telegram</a>
-    </div>
-  </footer>
+  <div class="footer-folder">
+    <footer class="footer">
+      <p class="footer__credit">designed by Dana Tolegenova, built with AI</p>
+      <p class="footer__updated">last updated 1&nbsp;dec 2026</p>
+      <div class="links">
+          <a class="link" href="mailto:danatuleg@gmail.com">email</a>
+          <a class="link" href="https://www.linkedin.com/in/danatuleg/" target="_blank" rel="noopener">linkedin</a>
+          <a class="link" href="https://t.me/kozmic_bluez" target="_blank" rel="noopener">telegram</a>
+      </div>
+    </footer>
+  </div>
 
 </div>
 <script src="assets/js/main.js"></script>

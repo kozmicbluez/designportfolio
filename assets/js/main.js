@@ -17,7 +17,8 @@
     var n = real.length;
     if (!n) return;
 
-    var K = Math.min(3, n);                 // clones on each side
+    var free = root.hasAttribute('data-free');   // phone gallery: scrolls freely, several at a time
+    var K = free ? Math.min(n, 5) : Math.min(3, n);   // clones on each side
     var mod = function (a) { return ((a % n) + n) % n; };
 
     function makeClone(el) {
@@ -145,8 +146,15 @@
       var dx = dragX;
       dragX = 0;
       // how many slides to move: by distance, plus a flick with enough speed
-      var shift = Math.round(-dx / step);
-      if (shift === 0 && (Math.abs(dx) > step * 0.15 || Math.abs(vx) > 0.35)) shift = dx < 0 ? 1 : -1;
+      var shift;
+      if (free) {
+        var projected = dx + vx * 300;             // where the flick would carry it
+        shift = Math.round(-projected / step);
+        if (shift === 0 && Math.abs(dx) > step * 0.15) shift = dx < 0 ? 1 : -1;
+      } else {
+        shift = Math.round(-dx / step);
+        if (shift === 0 && (Math.abs(dx) > step * 0.15 || Math.abs(vx) > 0.35)) shift = dx < 0 ? 1 : -1;
+      }
       shift = Math.max(-K, Math.min(K, shift));
       pos += shift;
       render(true);
@@ -154,6 +162,58 @@
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
     viewport.addEventListener('lostpointercapture', function (e) { if (e.target === viewport) endDrag(e); });
+
+    /* --- trackpad: two-finger horizontal swipe ---
+       the track leans after the fingers (damped), then glides to the next slide;
+       the rest of the gesture's inertia is ignored so one swipe = one slide */
+    var wheelX = 0, wheelTimer = null, wheelDone = false;
+    function stepSize() {
+      return all[pos].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    }
+    viewport.addEventListener('wheel', function (e) {
+      var dx = e.deltaX, dy = e.deltaY;
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }       // shift + mouse wheel
+      if (Math.abs(dx) <= Math.abs(dy)) return;          // vertical scroll stays with the page
+      e.preventDefault();                                // and no "back" swipe navigation
+      if (e.deltaMode === 1) dx *= 16;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () {             // gesture (incl. inertia) is over
+        wheelTimer = null;
+        if (!wheelDone && wheelX) { wheelX = 0; render(true); }   // too small: ease back
+        wheelX = 0; wheelDone = false;
+      }, 180);
+      if (free) {
+        clearTimeout(wheelTimer);
+        if (!wheelX) normalize();
+        var st = stepSize();
+        wheelX = Math.max(-st * (K - 0.5), Math.min(st * (K - 0.5), wheelX - dx));
+        track.style.transition = 'none';
+        track.style.transform = 'translate3d(' + (xFor(pos) + wheelX) + 'px,0,0)';
+        wheelTimer = setTimeout(function () {
+          wheelTimer = null;
+          var shiftW = Math.round(-wheelX / st);
+          if (shiftW === 0 && Math.abs(wheelX) > st * 0.12) shiftW = wheelX < 0 ? 1 : -1;
+          wheelX = 0;
+          pos += shiftW;
+          render(true);
+        }, 90);
+        return;
+      }
+      if (wheelDone) return;
+      if (!wheelX) normalize();
+      var step = stepSize();
+      var limit = step * 0.25;
+      wheelX -= dx * 0.45;
+      wheelX = Math.max(-limit, Math.min(limit, wheelX));
+      track.style.transition = 'transform .12s linear';
+      track.style.transform = 'translate3d(' + (xFor(pos) + wheelX) + 'px,0,0)';
+      if (Math.abs(wheelX) > Math.min(70, step * 0.08)) {
+        pos += wheelX < 0 ? 1 : -1;
+        wheelDone = true;
+        wheelX = 0;
+        render(true);
+      }
+    }, { passive: false });
 
     // a drag must not trigger links/buttons inside slides
     viewport.addEventListener('click', function (e) {
@@ -168,6 +228,19 @@
   }
 
   document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+  /* clicking anywhere on a case card opens its case (same as «Подробнее») */
+  document.querySelectorAll('.case-card').forEach(function (card) {
+    var link = card.querySelector('a.btn[href]');
+    if (!link) return;
+    card.classList.add('is-link');
+    card.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.target.closest('a, button')) return;
+      if (String(window.getSelection && window.getSelection())) return;   // user was selecting text
+      if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank');
+      else window.location.href = link.href;
+    });
+  });
 
   /* ------------------------------------------------------------------
      "Back to top": appears after the marked point, sticks to the
