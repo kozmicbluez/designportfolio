@@ -24,7 +24,7 @@ python3 -m http.server 8000
 
 ## Резюме
 
-Кнопка «Скачать» открывает PDF резюме на Google Drive (ссылка в `index.html`).
+Кнопка «Посмотреть» открывает PDF резюме на Google Drive (ссылка в `index.html`).
 
 ## GitHub Pages
 
